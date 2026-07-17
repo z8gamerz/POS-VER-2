@@ -1,0 +1,2 @@
+UPDATE public.profiles SET branch_id = NULL WHERE branch_id NOT IN (SELECT id FROM public.branches);
+ALTER TABLE public.profiles ADD CONSTRAINT profiles_branch_id_fkey FOREIGN KEY (branch_id) REFERENCES public.branches(id) ON DELETE SET NULL;
